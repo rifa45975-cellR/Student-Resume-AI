@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Student Resume AI — create a professional resume with AI guidance.">
+  <title>Student Resume AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+  <script src="/js/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#dashboard" aria-label="Student Resume AI dashboard">
+        <span class="brand-mark"></span>
+        <span class="brand-name">STUDENT<br>RESUME AI</span>
+        <span class="brand-caption">Your AI-powered<br>resume assistant</span>
+      </a>
+
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-page="dashboard"><span>⌂</span>Dashboard</button>
+        <button class="nav-link" data-page="chatbot"><span>▢</span>AI Chatbot</button>
+        <button class="nav-link" data-page="student"><span>♙</span>Student Information</button>
+        <button class="nav-link" data-page="resume"><span>▤</span>Resume Generation</button>
+        <button class="nav-link" data-page="settings"><span>⚙</span>Settings</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="brand-note"><span></span><div><strong>Build. Apply. Grow.</strong><br>Your career workspace</div></div>
+        <button class="nav-link logout-link" id="logoutBtn"><span>↪</span>Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="search-wrap"><span>⌕</span><input id="globalSearch" type="search" placeholder="Search pages and actions..." aria-label="Search"></div>
+        <div class="top-actions">
+          <div class="notification-wrap">
+            <button class="icon-button" id="notificationBtn" aria-label="Notifications">♧<span class="notification-dot"></span></button>
+            <div class="dropdown notification-menu hidden" id="notificationMenu">
+              <strong>Notifications</strong>
+              <p class="muted small">You're all caught up.</p>
+              <button class="dropdown-action" data-go="student">Complete your student details</button>
+              <button class="dropdown-action" data-go="resume">Create your first resume</button>
+            </div>
+          </div>
+          <div class="profile-wrap">
+            <button class="profile-button" id="profileBtn" aria-expanded="false">
+              <span class="avatar" id="topAvatar">S</span><span id="topProfileName">Student</span><span class="chevron">⌄</span>
+            </button>
+            <div class="dropdown profile-menu hidden" id="profileMenu">
+              <div class="profile-menu-head"><span class="avatar" id="menuAvatar">S</span><div><strong id="menuProfileName">Student</strong><small>Demo session</small></div></div>
+              <button class="dropdown-action" data-go="student">Edit student profile</button>
+              <button class="dropdown-action" data-go="settings">Settings</button>
+              <button class="dropdown-action danger" id="menuLogout">Logout demo session</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+     
+
+       
+      <div class="page-container">
+
+        <section class="page-view active" id="page-dashboard">
+
+          <div class="hero">
+            <div class="hero-copy">
+              <span class="eyebrow">YOUR CAREER STARTS HERE</span>
+
+              <h1>Welcome to<br>Student Resume AI.</h1>
+
+              <p>Create a professional student resume with intelligent guidance.</p>
+
+              <button class="primary-button" type="button" data-go="student">
+                Start building <span>→</span>
+              </button>
+            </div>
+
+            <div class="hero-art">
+              <div class="orbit"></div>
+
+              <div class="hero-document">
+                RESUME<br>
+                <span>────────</span><br>
+                <span>────────</span><br>
+                <span>────────</span>
+              </div>
+
+              <div class="hero-cap">◆</div>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow">WORKSPACE</span>
+              <h2>Your modules</h2>
+            </div>
+
+            <span class="muted small">Choose where to continue</span>
+          </div>
+
+          <div class="module-grid">
+
+            <div class="module-card">
+              <div class="module-icon">▢</div>
+              <span class="module-number">01 / MODULE</span>
+
+              <h3>AI Chatbot Interface</h3>
+
+              <p>Chat with your AI assistant and get step-by-step resume guidance.</p>
+
+              <button class="text-button" type="button" data-go="chatbot">
+                Open chatbot <span>→</span>
+              </button>
+            </div>
+
+            <div class="module-card">
+              <div class="module-icon">♙</div>
+              <span class="module-number">02 / MODULE</span>
+
+              <h3>Student Information Management</h3>
+
+              <p>Add your profile, education, skills, projects and experience.</p>
+
+              <button class="text-button" type="button" data-go="student">
+                Enter details <span>→</span>
+              </button>
+            </div>
+
+            <div class="module-card">
+              <div class="module-icon">▤</div>
+              <span class="module-number">03 / MODULE</span>
+
+              <h3>AI Resume Generation</h3>
+
+              <p>Generate, preview, edit and print a professional resume.</p>
+
+              <button class="text-button" type="button" data-go="resume">
+                Create resume <span>→</span>
+              </button>
+            </div>
+
+          </div>
+
+          <div class="dashboard-bottom">
+
+            <div class="progress-card">
+              <span class="eyebrow">YOUR PROGRESS</span>
+
+              <h3>Resume readiness</h3>
+
+              <strong id="progressPercent">0%</strong>
+
+              <div class="progress-track">
+                <span id="progressBar"></span>
+              </div>
+
+              <p class="muted small" id="progressText">
+                Complete more sections to strengthen your resume.
+              </p>
+            </div>
+
+            <div class="tip-card">
+              <div>
+                <span class="eyebrow">QUICK TIP</span>
+
+                <h3>Keep it accurate.</h3>
+
+                <p>Include real projects, skills and achievements. AI can improve the wording, but your facts should stay true.</p>
+              </div>
+            </div>
+
+          </div>
+
+        </section>
+
+      <section class="page-view" id="page-chatbot">
+          <div class="page-title-row"><div><span class="eyebrow">MODULE 01</span><h1>AI Resume Assistant</h1><p>Ask questions, share documents and build your resume step by step.</p></div><span class="ai-status"><i></i> AI assistant status</span></div>
+          <div class="chat-layout">
+            <div class="chat-panel">
+             <div class="chat-heading">
+  <div class="bot-avatar">AI</div>
+  <div>
+    <strong>Student Resume AI</strong>
+    <small id="chatConnection">Checking AI assistant status…</small>
+  </div>
+  <button class="subtle-button" id="clearChatBtn">+ New Chat</button>
+</div>
+
+<div class="chat-resume-actions">
+
+  <h3 class="pdf-design-title">Choose Your Resume Design</h3>
+  <p class="small muted">Select a professional layout for your PDF.</p>
+
+  <div class="pdf-design-options">
+
+    <label class="pdf-design-option">
+      <input type="radio" name="chatPdfDesign" value="corporate" checked>
+      <span class="pdf-design-preview corporate-preview">
+        <strong>YOUR NAME</strong>
+        <span>PROFESSIONAL SUMMARY</span>
+        <span>EDUCATION</span>
+        <span>SKILLS</span>
+      </span>
+      <span class="pdf-design-info">
+        <strong>Premium Corporate</strong>
+        <small>Navy blue and elegant borders</small>
+      </span>
+    </label>
+
+    <label class="pdf-design-option">
+      <input type="radio" name="chatPdfDesign" value="modern">
+      <span class="pdf-design-preview modern-preview">
+        <strong>YOUR NAME</strong>
+        <span>SKILLS</span>
+        <span>EDUCATION</span>
+        <span>PROJECTS</span>
+      </span>
+      <span class="pdf-design-info">
+        <strong>Modern Professional</strong>
+        <small>Two-column layout and dark sidebar</small>
+      </span>
+    </label>
+
+    <label class="pdf-design-option">
+      <input type="radio" name="chatPdfDesign" value="minimal">
+      <span class="pdf-design-preview minimal-preview">
+        <strong>YOUR NAME</strong>
+        <span>PROFESSIONAL SUMMARY</span>
+        <span>EDUCATION</span>
+        <span>EXPERIENCE</span>
+      </span>
+      <span class="pdf-design-info">
+        <strong>Elegant Minimal</strong>
+        <small>Clean white layout and thin borders</small>
+      </span>
+    </label>
+
+  </div>
+
+  <button class="primary-button full-button" id="chatDownloadPdfBtn" type="button" disabled>
+    Download Resume PDF ↓
+  </button>
+
+  <p class="small muted">Generate your complete resume first to download it.</p>
+
+</div>
+              <div class="chat-messages" id="chatMessages" aria-live="polite">
+                <div class="message assistant"><div class="message-avatar">AI</div><div class="bubble"><strong>Hello! Welcome.</strong><br>I'm your AI Resume Assistant. I can help you prepare a professional resume. What would you like to work on first?<time>AI assistant</time></div></div>
+              </div>
+              <div class="attachment-preview hidden" id="attachmentPreview"></div>
+              <form class="chat-composer" id="chatForm">
+                <input type="file" id="chatFile" class="visually-hidden" accept="image/jpeg,image/png,image/webp,image/gif,application/pdf,text/plain">
+                <button type="button" class="icon-button attach-button" id="attachBtn" aria-label="Attach image or document">＋</button>
+                <textarea id="chatInput" rows="1" placeholder="Message your resume assistant..." aria-label="Message"></textarea>
+                <button class="send-button" id="sendBtn" type="submit" aria-label="Send message">↑</button>
+              </form>
+              <p class="composer-note">Supports JPG, PNG, WEBP, GIF, PDF and TXT · Maximum 7 MB</p>
+            </div>
+            <aside class="chat-aside"><div class="aside-card"><span class="eyebrow">TRY ASKING</span><button class="prompt-chip">Help me create a fresher resume.</button><button class="prompt-chip">What information should my resume include?</button><button class="prompt-chip">Improve my project description.</button><button class="prompt-chip">Review my uploaded resume.</button></div><div class="aside-card dark-aside"><span class="eyebrow">REMEMBER</span><h3>Your story.<br>Your real skills.</h3><p>Only include information that is true and that you can explain in an interview.</p></div></aside>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-student">
+          <div class="page-title-row"><div><span class="eyebrow">MODULE 02</span><h1>Student Information</h1><p>Complete the sections below. Your details are saved in this browser.</p></div><span class="save-state" id="saveState">● Saved locally</span></div>
+          
+<div class="form-card student-profile-manager">
+
+  <div class="form-card-title">
+    <div>
+      <span class="eyebrow">STUDENT MANAGEMENT</span>
+      <h2>Manage Student Profiles</h2>
+      <p class="muted small">
+        Create, select, edit and manage individual student profiles.
+      </p>
+    </div>
+  </div>
+
+  <label class="field">
+    Select saved student
+    <select id="studentProfileSelect">
+      <option value="">Select a student</option>
+    </select>
+  </label>
+
+  <div class="student-profile-actions">
+
+    <button type="button" class="primary-button" id="addStudentBtn">
+      + Add New Student
+    </button>
+
+    <button type="button" class="outline-button" id="editStudentBtn">
+      Edit Student
+    </button>
+
+    <button type="button" class="outline-button" id="deleteStudentBtn">
+      Delete Student
+    </button>
+
+  </div>
+
+  <p class="muted small" id="activeStudentInfo">
+    No student selected.
+  </p>
+
+</div>
+
+          <form id="studentForm" class="student-layout">
+            <div class="form-main">
+              <div class="form-card">
+                <div class="form-card-title"><div><span class="eyebrow">01 / PROFILE</span><h2>Personal details</h2></div></div>
+                <div class="personal-grid">
+                  <div class="photo-upload">
+                    <div class="photo-preview" id="photoPreview"><span>♙</span></div>
+                    <label class="upload-button" for="profilePhoto">Upload photo</label>
+                    <input class="visually-hidden" type="file" id="profilePhoto" accept="image/png,image/jpeg,image/webp">
+                    <small>JPG or PNG · 2 MB max</small>
+                    <button class="link-button" type="button" id="removePhoto">Remove photo</button>
+                  </div>
+                  <div class="field-grid">
+                    <label class="field full">Full name *<input name="fullName" required placeholder="Enter your full name"></label>
+                    <label class="field">Email address *<input name="email" type="email" required placeholder="name@example.com"></label>
+                    <label class="field">Phone number<input name="phone" type="tel" placeholder="+91 00000 00000"></label>
+                    <label class="field">Location<input name="location" placeholder="City, Country"></label>
+                    <label class="field">LinkedIn profile<input name="linkedin" type="url" placeholder="https://linkedin.com/in/..."></label>
+                    <label class="field full">Portfolio / GitHub<input name="portfolio" placeholder="Website or GitHub URL"></label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-card">
+                <div class="form-card-title"><div><span class="eyebrow">02 / CAREER</span><h2>Career objective</h2></div></div>
+                <label class="field">Career objective<textarea name="objective" rows="3" placeholder="What role are you interested in? What strengths do you bring?"></textarea></label>
+              </div>
+
+              <div class="form-card">
+                <div class="form-card-title"><div><span class="eyebrow">03 / EDUCATION</span><h2>Education details</h2></div><button type="button" class="outline-button add-row" data-section="education">＋ Add education</button></div>
+                <div id="educationList" class="repeat-list"></div>
+              </div>
+
+              <div class="form-card">
+                <div class="form-card-title"><div><span class="eyebrow">04 / SKILLS</span><h2>Skills</h2></div></div>
+                <label class="field">Technical skills<input name="technicalSkills" placeholder="Java, Python, HTML, CSS, Power BI"></label>
+                <label class="field">Soft skills<input name="softSkills" placeholder="Communication, teamwork, problem-solving"></label>
+              </div>
+
+              <div class="form-card">
+                <div class="form-card-title"><div><span class="eyebrow">05 / EXPERIENCE</span><h2>Projects & internships</h2></div></div>
+                <div class="repeat-section"><div class="repeat-title">Projects <button type="button" class="link-button add-row" data-section="projects">＋ Add project</button></div><div id="projectsList" class="repeat-list"></div></div>
+                <div class="repeat-section"><div class="repeat-title">Internships / Work experience <button type="button" class="link-button add-row" data-section="experience">＋ Add experience</button></div><div id="experienceList" class="repeat-list"></div></div>
+              </div>
+
+              <div class="form-card">
+                <div class="form-card-title"><div><span class="eyebrow">06 / MORE</span><h2>Additional information</h2></div></div>
+                <div class="field-grid">
+                  <label class="field">Certifications<textarea name="certifications" rows="2" placeholder="Course or certification — provider"></textarea></label>
+                  <label class="field">Achievements<textarea name="achievements" rows="2" placeholder="Awards, competitions, accomplishments"></textarea></label>
+                  <label class="field">Languages<input name="languages" placeholder="English, Tamil"></label>
+                  <label class="field">Interests<input name="interests" placeholder="Technology, design, reading"></label>
+                </div>
+              </div>
+              <div class="form-actions"><button class="outline-button" type="button" data-go="chatbot">Ask AI for help</button><button class="primary-button" type="submit">Save student details <span>→</span></button></div>
+            </div>
+            <aside class="form-aside"><div class="aside-card sticky-card"><span class="eyebrow">PROFILE CHECKLIST</span><h3>Build a complete profile.</h3><div id="profileChecklist" class="checklist"></div><p class="muted small">Your profile stays in this browser until you clear it or use demo logout.</p><button class="outline-button full-button" type="button" data-go="resume">Continue to resume <span>→</span></button></div></aside>
+          </form>
+        </section>
+
+        <section class="page-view" id="page-resume">
+          <div class="page-title-row"><div><span class="eyebrow">MODULE 03</span><h1>AI Resume Generation</h1><p>Choose a layout, generate professional wording and edit your resume.</p></div><span class="save-state" id="resumeStatus">Ready to create</span></div>
+          <div class="resume-workspace">
+            <aside class="resume-controls">
+              <div class="form-card"><span class="eyebrow">01 / TEMPLATE</span><h3>Choose a style</h3>
+                <label class="template-option"><input type="radio" name="template" value="classic" checked><span class="template-thumb classic-thumb">Aa<br>────────</span><span><strong>Classic</strong><small>Traditional and clear</small></span></label>
+                <label class="template-option"><input type="radio" name="template" value="modern"><span class="template-thumb modern-thumb">Aa<br>────────</span><span><strong>Modern</strong><small>Bold section headings</small></span></label>
+                <label class="template-option"><input type="radio" name="template" value="minimal"><span class="template-thumb minimal-thumb">Aa<br>────────</span><span><strong>Minimal</strong><small>Simple and spacious</small></span></label>
+              </div>
+              <div class="form-card"><span class="eyebrow">02 / AI ASSISTANCE</span><h3>Improve resume wording</h3><p class="muted small">AI will polish your summary and descriptions without inventing qualifications.</p><button class="primary-button full-button" id="generateResumeBtn" type="button">Generate with AI </button><p class="small muted" id="generateNote">Save your student details first.</p></div>
+              
+<div class="form-card">
+    <span class="eyebrow">03 / RESUME ACTIONS</span>
+
+    <button class="outline-button full-button"
+        id="refreshPreviewBtn" type="button">
+        Refresh Preview
+    </button>
+
+    <button class="primary-button full-button"
+        id="downloadPdfBtn" type="button">
+        Download PDF ↓
+    </button>
+
+    <button class="outline-button full-button"
+        id="printResumeBtn" type="button">
+        Print Resume
+    </button>
+
+    <p class="small muted">
+        Download your professional resume as PDF
+        or print it directly.
+    </p>
+</div>
+            </aside>
+            <div class="preview-column"><div class="preview-toolbar"><span><i></i> LIVE PREVIEW</span><button class="link-button" id="editToggle" type="button">Enable editing</button></div>
+              <article class="resume-paper classic" id="resumePaper">
+                <header class="resume-header"><div><h2 id="rName">Your Name</h2><p id="rHeadline">Student · Aspiring Professional</p></div><img id="rPhoto" class="resume-photo hidden" alt="Student profile"></header>
+                <div class="resume-contact" id="rContact">Email · Phone · Location</div>
+                <div class="resume-body">
+                  <section><h3>PROFESSIONAL SUMMARY</h3><p id="rSummary">Your professional summary will appear here. Add your student details and generate your resume with AI.</p></section>
+                  <section><h3>EDUCATION</h3><div id="rEducation" class="resume-items">Add your education details.</div></section>
+                  <section><h3>SKILLS</h3><p id="rSkills">Your skills will appear here.</p></section>
+                  <section><h3>PROJECTS</h3><div id="rProjects" class="resume-items">Add your projects.</div></section>
+                  <section><h3>EXPERIENCE</h3><div id="rExperience" class="resume-items">Add internships or work experience.</div></section>
+                  <section><h3>CERTIFICATIONS & ACHIEVEMENTS</h3><p id="rMore">Add your certifications and achievements.</p></section>
+                  <section><h3>LANGUAGES & INTERESTS</h3><p id="rLanguages">Add languages and interests.</p></section>
+                </div>
+              </article>
+              <p class="preview-hint">Tip: Enable editing to make small changes directly in the preview. Your original profile data remains unchanged.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="page-view" id="page-settings">
+          <div class="page-title-row"><div><span class="eyebrow">PREFERENCES</span><h1>Settings</h1><p>Manage your local demo workspace.</p></div></div>
+          <div class="settings-grid">
+            <div class="form-card"><span class="eyebrow">PROFILE</span><h2>Demo profile</h2><label class="field">Display name<input id="settingsName" maxlength="40" placeholder="Student"></label><button class="primary-button" id="saveSettingsBtn" type="button">Save profile name</button></div>
+            <div class="form-card"><span class="eyebrow">APPEARANCE</span><h2>Display preferences</h2><label class="setting-row"><span><strong>Compact layout</strong><small>Reduce spacing in the workspace.</small></span><input type="checkbox" id="compactToggle"></label><label class="setting-row"><span><strong>Reduce animation</strong><small>Use fewer interface transitions.</small></span><input type="checkbox" id="motionToggle"></label></div>
+            <div class="form-card"><span class="eyebrow">AI CONNECTION</span><h2>AI service status</h2><p id="settingsApiStatus" class="muted">Checking server…</p><button class="outline-button" id="checkApiBtn" type="button">Check connection</button></div>
+            <div class="form-card"><span class="eyebrow">DEMO SESSION</span><h2>Reset this workspace</h2><p class="muted small">Demo logout clears locally saved student details, profile photo and chat history on this browser. There is no account sign-in.</p><button class="outline-button danger-outline" id="settingsLogoutBtn" type="button">Logout and clear demo data</button></div>
+          </div>
+        </section>
+      </div>
+      <footer class="app-footer"><span>STUDENT RESUME AI</span><span>Built for student success · Intelligent resume guidance</span></footer>
+    </main>
+  </div>
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  
+<div class="modal-backdrop hidden" id="logoutModal" role="dialog" aria-modal="true" aria-labelledby="logoutTitle">
+
+  <div class="modal">
+
+    <span class="eyebrow">DEMO SESSION</span>
+
+    <h2 id="logoutTitle">Log out of this demo?</h2>
+
+    <p>
+      Warning: This will permanently delete all saved student
+      profiles and chat history stored in this browser.
+      This action cannot be undone.
+      The dashboard will remain available.
+    </p>
+
+    <div class="modal-actions">
+
+      <button class="outline-button" id="cancelLogout">
+        Cancel
+      </button>
+
+      <button class="primary-button" id="confirmLogout">
+        Logout and clear all
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>
